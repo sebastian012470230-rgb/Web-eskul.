@@ -1,0 +1,565 @@
+
+/* 1. Reset and base styles */
+
+:root {
+  --color-pink: #efa6b5;
+  --color-purple: #b8a2d6;
+  --color-cream: #f8f3ea;
+  --color-white: #ffffff;
+  --color-text: #4a3542;
+  --color-dark-purple: #80648f;
+
+  --space-small: 0.75rem;
+  --space-medium: 1.25rem;
+  --space-large: 2rem;
+  --space-section: 4rem;
+
+  --font-small: 0.875rem;
+  --font-medium: 1rem;
+  --font-large: 1.5rem;
+  --font-heading: clamp(2rem, 5vw, 3.5rem);
+
+  --border-radius: 1rem;
+  --border-width: 2px;
+  --shadow: 0 5px 18px rgba(74, 53, 66, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--font-medium);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* 2. Navigation */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-white);
+  border-bottom: 2px solid var(--color-purple);
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-small);
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+}
+
+.logo {
+  color: var(--color-dark-purple);
+  font-size: 1.75rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: var(--font-small);
+  font-weight: bold;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background-color: var(--color-pink);
+  color: var(--color-text);
+}
+
+
+/* 3. Homepage */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26rem;
+  padding: 4rem 1rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.45) 0 4rem, transparent 4.1rem),
+    radial-gradient(circle at 85% 75%, rgba(184, 162, 214, 0.5) 0 6rem, transparent 6.1rem),
+    linear-gradient(135deg, var(--color-pink), var(--color-purple));
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 48rem;
+}
+
+.hero-label {
+  margin-bottom: var(--space-small);
+  font-size: var(--font-small);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  margin-bottom: var(--space-medium);
+  font-size: var(--font-heading);
+  line-height: 1.15;
+}
+
+.hero-description {
+  max-width: 35rem;
+  margin: 0 auto var(--space-large);
+  font-size: 1.125rem;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-white);
+  border-radius: 2rem;
+  font-weight: bold;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.hero-button:hover {
+  background-color: var(--color-cream);
+  transform: translateY(-3px);
+}
+
+.creator {
+  margin-top: var(--space-large);
+  font-size: var(--font-small);
+}
+
+
+/* 4. General section styles */
+
+.section {
+  padding: var(--space-section) 1rem;
+  scroll-margin-top: 5rem;
+}
+
+.section-heading {
+  max-width: 45rem;
+  margin: 0 auto var(--space-large);
+  text-align: center;
+}
+
+.section-label {
+  margin-bottom: 0.5rem;
+  color: var(--color-dark-purple);
+  font-size: var(--font-small);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.section-description {
+  margin-top: var(--space-small);
+}
+
+
+/* 5. About section */
+
+.about-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-large);
+  max-width: 65rem;
+  margin: 0 auto;
+  padding: var(--space-large);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-pink);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.about-content h3 {
+  margin-bottom: var(--space-medium);
+  font-size: var(--font-large);
+}
+
+.about-content p {
+  margin-bottom: var(--space-medium);
+}
+
+.about-content p:last-child {
+  margin-bottom: 0;
+}
+
+.abouthighlight {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: center;
+  gap: var(--space-small);
+  padding: var(--space-medium);
+  background-color: var(--color-cream);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.number {
+  color: var(--color-dark-purple);
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.abouthighlight p {
+  font-size: var(--font-small);
+}
+
+
+/* 6. Character cards */
+
+.character-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-large);
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-medium);
+  padding: var(--space-medium);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-pink);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  text-align: left;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.character:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(74, 53, 66, 0.15);
+}
+
+.character-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.character-info h3 {
+  margin-bottom: var(--space-small);
+  font-size: var(--font-large);
+  line-height: 1.3;
+}
+
+.character-info p {
+  line-height: 1.7;
+}
+
+.character-image {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 11rem;
+}
+
+.character-image img {
+  width: 100%;
+  aspect-ratio: 175 / 245;
+  object-fit: cover;
+  border-radius: 0.625rem;
+}
+
+
+/* 7. Comparison table */
+
+.comparison {
+  background-color: rgba(184, 162, 214, 0.18);
+}
+
+.table-container {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  overflow-x: auto;
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-pink);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 1rem;
+  border-bottom: 1px solid #eadde5;
+}
+
+th {
+  background-color: var(--color-pink);
+  font-weight: bold;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: var(--color-cream);
+}
+
+
+/* 8. Trivia cards */
+
+.trivia-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-medium);
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.trivia-card {
+  padding: var(--space-large);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-purple);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.trivia-card:hover {
+  transform: translateY(-4px);
+}
+
+.trivia-number {
+  display: inline-block;
+  margin-bottom: var(--space-small);
+  color: var(--color-dark-purple);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.trivia-card h3 {
+  margin-bottom: var(--space-small);
+  font-size: var(--font-large);
+}
+
+
+/* 9. Footer */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--space-large) 1rem;
+  background-color: var(--color-pink);
+  border-top: 3px solid var(--color-purple);
+  text-align: center;
+}
+
+.footer-logo {
+  color: var(--color-dark-purple);
+  font-size: 1.75rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: var(--space-small);
+  padding: 0.5rem 1rem;
+  background-color: var(--color-white);
+  border-radius: 2rem;
+  font-weight: bold;
+}
+
+
+/* 10. Small mobile screens - up to 480px */
+
+@media (max-width: 480px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  .nav-links {
+    width: 100%;
+  }
+
+  .nav-links a {
+    padding: 0.5rem;
+  }
+
+  .hero {
+    min-height: 23rem;
+    padding: 3rem 1rem;
+  }
+
+  .section {
+    padding: 3rem 0.75rem;
+  }
+
+  .about-card {
+    padding: var(--space-medium);
+  }
+
+  .about-highlight {
+    gap: 0.25rem;
+    padding: 0.75rem;
+  }
+
+  .highlight-number {
+    font-size: 1.5rem;
+  }
+
+  .about-highlight p {
+    font-size: 0.75rem;
+  }
+
+  .character {
+    padding: var(--space-small);
+  }
+
+  .character-info h3 {
+    font-size: 1.25rem;
+  }
+
+  .character-image {
+    max-width: 9rem;
+  }
+
+  .trivia-card {
+    padding: var(--space-medium);
+  }
+}
+
+
+/* 11. Larger mobile screens - 481px and up */
+
+@media (min-width: 481px) {
+  .character {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-large);
+    padding: var(--space-large);
+  }
+
+  .character:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .character-image {
+    width: 9rem;
+  }
+
+  .trivia-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* 12. Tablets - 768px and up */
+
+@media (min-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1.5rem;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+  }
+
+  .hero {
+    min-height: 32rem;
+  }
+
+  .section {
+    padding: 4rem 1.5rem;
+  }
+
+  .about-card {
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+  }
+
+  .character-list {
+    gap: 2rem;
+  }
+
+  .character {
+    gap: 2rem;
+  }
+
+  .character-image {
+    width: 10rem;
+  }
+
+  .trivia-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* 13. Desktop screens - 1024px and up */
+
+@media (min-width: 1024px) {
+  .hero {
+    min-height: 36rem;
+  }
+
+  .character {
+    padding: 2rem;
+  }
+
+  .character-image {
+    width: 11rem;
+  }
+}
